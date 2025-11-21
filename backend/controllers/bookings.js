@@ -87,6 +87,7 @@ exports.getBooking = async (req, res, next) => {
 //@access   Private
 
 exports.addBooking = async (req, res, next) => {
+  console.log("xxx", req.body)
   try {
     req.body.hotel = req.params.hotelId;
 

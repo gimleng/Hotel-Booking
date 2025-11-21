@@ -1,7 +1,17 @@
 import { motion } from "framer-motion";
 import { Button } from "react-bootstrap";
+import { useSelector } from "react-redux";
+import { type RootState } from "../../redux/reducers/rootReducer";
+import { useNavigate } from "react-router-dom";
+import Signin from "../Signin";
 
 export default function Home() {
+  // redux
+  const currentUser = useSelector(
+    (state: RootState) => state.hotel.currentuser
+  );
+  // router
+  const navigate = useNavigate();
   return (
     <div style={{ height: "100vh", width: "100%", position: "relative" }}>
       <div
@@ -39,8 +49,15 @@ export default function Home() {
           <p className="lead mb-4">
             Discover luxury rooms, amazing destinations, and the best prices.
           </p>
-
-          <Button size="lg">Book Now</Button>
+          {currentUser ? (
+            <Button size="lg" onClick={() => navigate("/hotels")}>
+              Book Now
+            </Button>
+          ) : (
+            <Button size="lg">
+              <Signin />
+            </Button>
+          )}
         </motion.div>
       </div>
     </div>
